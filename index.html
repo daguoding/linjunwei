@@ -1,0 +1,1828 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>足享生活 - 足浴按摩服务平台</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family:
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                "Microsoft YaHei",
+                Arial,
+                sans-serif;
+            background: #f6f7f9;
+            color: #222;
+        }
+
+        button,
+        input {
+            font-family: inherit;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* =========================
+           顶部导航
+        ========================= */
+
+        .navbar {
+            height: 68px;
+            background: #fff;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-inner {
+            width: 1200px;
+            max-width: calc(100% - 40px);
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 22px;
+            font-weight: 700;
+            color: #a66b3f;
+            white-space: nowrap;
+        }
+
+        .logo-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #c99668, #8f5b38);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            font-size: 20px;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 34px;
+            margin-left: 50px;
+            margin-right: auto;
+        }
+
+        .nav-menu a {
+            font-size: 15px;
+            color: #555;
+            transition: 0.2s;
+        }
+
+        .nav-menu a:hover {
+            color: #a66b3f;
+        }
+
+        .login-btn {
+            border: 1px solid #c58b5e;
+            background: #fff;
+            color: #9b633b;
+            padding: 9px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .login-btn:hover {
+            background: #a66b3f;
+            color: #fff;
+        }
+
+        /* =========================
+           Hero
+        ========================= */
+
+        .hero {
+            min-height: 380px;
+            background:
+                linear-gradient(
+                    rgba(48, 32, 24, 0.62),
+                    rgba(48, 32, 24, 0.62)
+                ),
+                url("https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1800&q=80")
+                center / cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content {
+            width: 900px;
+            max-width: calc(100% - 30px);
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 14px;
+            letter-spacing: 2px;
+        }
+
+        .hero p {
+            font-size: 17px;
+            opacity: 0.92;
+            margin-bottom: 30px;
+        }
+
+        .search-box {
+            height: 58px;
+            background: #fff;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            padding: 6px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+        }
+
+        .location {
+            color: #555;
+            padding: 0 18px;
+            border-right: 1px solid #ddd;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .search-box input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 15px;
+            padding: 0 18px;
+            color: #333;
+        }
+
+        .search-button {
+            width: 105px;
+            height: 46px;
+            border: none;
+            border-radius: 24px;
+            background: #a66b3f;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .search-button:hover {
+            background: #875331;
+        }
+
+        /* =========================
+           分类
+        ========================= */
+
+        .category-section {
+            background: white;
+            padding: 26px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .categories {
+            width: 1200px;
+            max-width: calc(100% - 40px);
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 18px;
+        }
+
+        .category {
+            border: 1px solid #eee;
+            border-radius: 12px;
+            padding: 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .category:hover,
+        .category.active {
+            border-color: #c99a73;
+            background: #fffaf6;
+        }
+
+        .category-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: #f6ebe1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 21px;
+        }
+
+        .category strong {
+            display: block;
+            font-size: 15px;
+            margin-bottom: 3px;
+        }
+
+        .category span {
+            font-size: 12px;
+            color: #999;
+        }
+
+        /* =========================
+           主体
+        ========================= */
+
+        .container {
+            width: 1200px;
+            max-width: calc(100% - 40px);
+            margin: 35px auto;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 25px;
+            font-weight: 700;
+        }
+
+        .section-title span {
+            color: #a66b3f;
+        }
+
+        .more {
+            color: #999;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        /* =========================
+           店铺卡片
+        ========================= */
+
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .shop-card {
+            background: #fff;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+            transition: 0.25s;
+        }
+
+        .shop-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+        }
+
+        .shop-image {
+            height: 210px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .shop-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.4s;
+        }
+
+        .shop-card:hover .shop-image img {
+            transform: scale(1.05);
+        }
+
+        .tag {
+            position: absolute;
+            left: 12px;
+            top: 12px;
+            background: #a66b3f;
+            color: #fff;
+            padding: 5px 9px;
+            border-radius: 5px;
+            font-size: 12px;
+        }
+
+        .favorite {
+            position: absolute;
+            right: 12px;
+            top: 12px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255,255,255,0.9);
+            cursor: pointer;
+            font-size: 17px;
+        }
+
+        .shop-info {
+            padding: 18px;
+        }
+
+        .shop-name {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .rating {
+            color: #e69b2f;
+            font-size: 14px;
+        }
+
+        .rating span {
+            color: #555;
+            margin-left: 5px;
+        }
+
+        .shop-desc {
+            color: #999;
+            font-size: 13px;
+            margin: 10px 0;
+        }
+
+        .shop-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #888;
+            font-size: 13px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .shop-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 14px;
+        }
+
+        .price {
+            color: #e45b3f;
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .price small {
+            font-size: 12px;
+            color: #999;
+            font-weight: normal;
+        }
+
+        .view-btn {
+            border: none;
+            background: #a66b3f;
+            color: white;
+            border-radius: 18px;
+            padding: 8px 16px;
+            cursor: pointer;
+        }
+
+        /* =========================
+           服务区域
+        ========================= */
+
+        .service-area {
+            margin-top: 45px;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .service-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 22px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .service-icon {
+            font-size: 30px;
+        }
+
+        .service-card h3 {
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+
+        .service-card p {
+            color: #999;
+            font-size: 12px;
+        }
+
+        /* =========================
+           页脚
+        ========================= */
+
+        footer {
+            margin-top: 60px;
+            background: #292522;
+            color: #bbb;
+            padding: 45px 0 25px;
+        }
+
+        .footer-inner {
+            width: 1200px;
+            max-width: calc(100% - 40px);
+            margin: auto;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 50px;
+            padding-bottom: 35px;
+            border-bottom: 1px solid #45413e;
+        }
+
+        .footer-logo {
+            font-size: 23px;
+            color: #fff;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .footer-desc {
+            line-height: 1.8;
+            font-size: 13px;
+        }
+
+        .footer-col h4 {
+            color: #fff;
+            margin-bottom: 15px;
+        }
+
+        .footer-col p {
+            font-size: 13px;
+            line-height: 2.2;
+        }
+
+        .copyright {
+            text-align: center;
+            font-size: 12px;
+            margin-top: 22px;
+            color: #777;
+        }
+
+        /* =========================
+           登录弹窗
+        ========================= */
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.55);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            padding: 20px;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-box {
+            width: 400px;
+            max-width: 100%;
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            position: relative;
+            animation: popup 0.2s ease;
+        }
+
+        @keyframes popup {
+            from {
+                transform: scale(0.95);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .close {
+            position: absolute;
+            right: 18px;
+            top: 15px;
+            border: none;
+            background: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .modal-subtitle {
+            color: #999;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-group input {
+            width: 100%;
+            height: 46px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 0 14px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .input-group input:focus {
+            border-color: #b47a4d;
+        }
+
+        .submit-btn {
+            width: 100%;
+            height: 46px;
+            border: none;
+            border-radius: 8px;
+            background: #a66b3f;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .modal-tip {
+            text-align: center;
+            color: #aaa;
+            font-size: 12px;
+            margin-top: 15px;
+        }
+
+        /* =========================
+           手机底部导航
+        ========================= */
+
+        .mobile-nav {
+            display: none;
+        }
+
+        /* =========================
+           无搜索结果
+        ========================= */
+
+        .no-result {
+            display: none;
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+
+        /* =========================
+           响应式
+        ========================= */
+
+        @media (max-width: 900px) {
+
+            .nav-menu {
+                display: none;
+            }
+
+            .shop-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .categories {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .service-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-top {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            body {
+                padding-bottom: 65px;
+            }
+
+            .navbar {
+                height: 60px;
+            }
+
+            .nav-inner {
+                max-width: calc(100% - 24px);
+            }
+
+            .logo {
+                font-size: 18px;
+            }
+
+            .logo-icon {
+                width: 32px;
+                height: 32px;
+                border-radius: 9px;
+            }
+
+            .login-btn {
+                padding: 7px 14px;
+                font-size: 12px;
+            }
+
+            .hero {
+                min-height: 330px;
+            }
+
+            .hero h1 {
+                font-size: 29px;
+            }
+
+            .hero p {
+                font-size: 13px;
+                margin-bottom: 20px;
+            }
+
+            .search-box {
+                height: auto;
+                border-radius: 14px;
+                padding: 8px;
+                flex-wrap: wrap;
+            }
+
+            .location {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid #eee;
+                padding: 10px;
+                text-align: left;
+            }
+
+            .search-box input {
+                height: 45px;
+                min-width: 0;
+                padding-left: 10px;
+            }
+
+            .search-button {
+                width: 80px;
+                height: 40px;
+            }
+
+            .category-section {
+                padding: 15px 0;
+                overflow-x: auto;
+            }
+
+            .categories {
+                display: flex;
+                max-width: none;
+                width: max-content;
+                margin-left: 12px;
+                gap: 10px;
+            }
+
+            .category {
+                width: 115px;
+                padding: 12px;
+                flex-direction: column;
+                text-align: center;
+                gap: 6px;
+            }
+
+            .category-icon {
+                width: 36px;
+                height: 36px;
+            }
+
+            .container {
+                max-width: calc(100% - 24px);
+                margin: 25px auto;
+            }
+
+            .section-title {
+                font-size: 21px;
+            }
+
+            .shop-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .shop-image {
+                height: 210px;
+            }
+
+            .service-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .service-card {
+                padding: 15px;
+            }
+
+            .service-icon {
+                font-size: 24px;
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr 1fr;
+                gap: 25px;
+            }
+
+            footer {
+                padding-bottom: 25px;
+            }
+
+            .mobile-nav {
+                display: flex;
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                height: 62px;
+                background: #fff;
+                border-top: 1px solid #eee;
+                z-index: 200;
+                justify-content: space-around;
+                align-items: center;
+            }
+
+            .mobile-nav-item {
+                text-align: center;
+                font-size: 11px;
+                color: #888;
+            }
+
+            .mobile-nav-item.active {
+                color: #a66b3f;
+            }
+
+            .mobile-nav-item div:first-child {
+                font-size: 21px;
+                margin-bottom: 3px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- =========================
+     顶部导航
+========================= -->
+
+<header class="navbar">
+
+    <div class="nav-inner">
+
+        <div class="logo">
+            <div class="logo-icon">足</div>
+            足享生活
+        </div>
+
+        <nav class="nav-menu">
+            <a href="#">首页</a>
+            <a href="#shops">附近门店</a>
+            <a href="#services">服务项目</a>
+            <a href="#">优惠活动</a>
+        </nav>
+
+        <button class="login-btn" onclick="openLogin()">
+            登录 / 注册
+        </button>
+
+    </div>
+
+</header>
+
+
+<!-- =========================
+     Hero 搜索区域
+========================= -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>找到一家舒服的足浴店</h1>
+
+        <p>
+            足浴 · 按摩 · SPA · 采耳 · 推拿
+        </p>
+
+        <div class="search-box">
+
+            <div class="location">
+                📍 杭州
+            </div>
+
+            <input
+                id="searchInput"
+                type="text"
+                placeholder="搜索店铺、项目，例如：足浴 / 按摩 / SPA"
+                onkeyup="searchShops()"
+            >
+
+            <button class="search-button" onclick="searchShops()">
+                搜索
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     分类
+========================= -->
+
+<section class="category-section">
+
+    <div class="categories">
+
+        <div class="category active" onclick="filterCategory('全部', this)">
+            <div class="category-icon">🔥</div>
+            <div>
+                <strong>全部</strong>
+                <span>热门推荐</span>
+            </div>
+        </div>
+
+        <div class="category" onclick="filterCategory('足浴', this)">
+            <div class="category-icon">🦶</div>
+            <div>
+                <strong>足浴</strong>
+                <span>足部养护</span>
+            </div>
+        </div>
+
+        <div class="category" onclick="filterCategory('按摩', this)">
+            <div class="category-icon">💆</div>
+            <div>
+                <strong>按摩</strong>
+                <span>舒缓放松</span>
+            </div>
+        </div>
+
+        <div class="category" onclick="filterCategory('SPA', this)">
+            <div class="category-icon">🌿</div>
+            <div>
+                <strong>SPA</strong>
+                <span>身体护理</span>
+            </div>
+        </div>
+
+        <div class="category" onclick="filterCategory('采耳', this)">
+            <div class="category-icon">👂</div>
+            <div>
+                <strong>采耳</strong>
+                <span>特色服务</span>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     推荐店铺
+========================= -->
+
+<main class="container" id="shops">
+
+    <div class="section-header">
+
+        <div class="section-title">
+            附近<span>热门足浴店</span>
+        </div>
+
+        <div class="more">
+            查看更多 →
+        </div>
+
+    </div>
+
+
+    <div class="shop-grid" id="shopGrid">
+
+
+        <!-- 店铺 1 -->
+
+        <div
+            class="shop-card"
+            data-category="足浴"
+            data-name="沐足时光足浴会所"
+        >
+
+            <div class="shop-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=80"
+                    alt="沐足时光"
+                >
+
+                <div class="tag">
+                    热门
+                </div>
+
+                <button
+                    class="favorite"
+                    onclick="favoriteShop(this)"
+                >
+                    ♡
+                </button>
+
+            </div>
+
+            <div class="shop-info">
+
+                <div class="shop-name">
+                    沐足时光足浴会所
+                </div>
+
+                <div class="rating">
+                    ⭐ 4.9
+                    <span>2688条评价</span>
+                </div>
+
+                <div class="shop-desc">
+                    环境舒适 · 技师专业 · 深夜营业
+                </div>
+
+                <div class="shop-meta">
+                    <span>📍 1.2km</span>
+                    <span>人均 ¥168</span>
+                </div>
+
+                <div class="shop-bottom">
+
+                    <div class="price">
+                        ¥128
+                        <small>起</small>
+                    </div>
+
+                    <button
+                        class="view-btn"
+                        onclick="viewShop('沐足时光足浴会所')"
+                    >
+                        查看详情
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- 店铺 2 -->
+
+        <div
+            class="shop-card"
+            data-category="按摩"
+            data-name="御足堂养生馆"
+        >
+
+            <div class="shop-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=900&q=80"
+                    alt="御足堂"
+                >
+
+                <div class="tag">
+                    高评分
+                </div>
+
+                <button
+                    class="favorite"
+                    onclick="favoriteShop(this)"
+                >
+                    ♡
+                </button>
+
+            </div>
+
+            <div class="shop-info">
+
+                <div class="shop-name">
+                    御足堂养生馆
+                </div>
+
+                <div class="rating">
+                    ⭐ 4.8
+                    <span>1896条评价</span>
+                </div>
+
+                <div class="shop-desc">
+                    中式按摩 · 肩颈理疗 · 足部按摩
+                </div>
+
+                <div class="shop-meta">
+                    <span>📍 2.4km</span>
+                    <span>人均 ¥198</span>
+                </div>
+
+                <div class="shop-bottom">
+
+                    <div class="price">
+                        ¥158
+                        <small>起</small>
+                    </div>
+
+                    <button
+                        class="view-btn"
+                        onclick="viewShop('御足堂养生馆')"
+                    >
+                        查看详情
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- 店铺 3 -->
+
+        <div
+            class="shop-card"
+            data-category="SPA"
+            data-name="云水间SPA"
+        >
+
+            <div class="shop-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80"
+                    alt="云水间SPA"
+                >
+
+                <div class="tag">
+                    新店
+                </div>
+
+                <button
+                    class="favorite"
+                    onclick="favoriteShop(this)"
+                >
+                    ♡
+                </button>
+
+            </div>
+
+            <div class="shop-info">
+
+                <div class="shop-name">
+                    云水间 SPA
+                </div>
+
+                <div class="rating">
+                    ⭐ 4.7
+                    <span>956条评价</span>
+                </div>
+
+                <div class="shop-desc">
+                    SPA护理 · 精油按摩 · 私密包间
+                </div>
+
+                <div class="shop-meta">
+                    <span>📍 3.1km</span>
+                    <span>人均 ¥268</span>
+                </div>
+
+                <div class="shop-bottom">
+
+                    <div class="price">
+                        ¥198
+                        <small>起</small>
+                    </div>
+
+                    <button
+                        class="view-btn"
+                        onclick="viewShop('云水间 SPA')"
+                    >
+                        查看详情
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- 店铺 4 -->
+
+        <div
+            class="shop-card"
+            data-category="采耳"
+            data-name="听风采耳馆"
+        >
+
+            <div class="shop-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=900&q=80"
+                    alt="听风采耳"
+                >
+
+                <div class="tag">
+                    特色
+                </div>
+
+                <button
+                    class="favorite"
+                    onclick="favoriteShop(this)"
+                >
+                    ♡
+                </button>
+
+            </div>
+
+            <div class="shop-info">
+
+                <div class="shop-name">
+                    听风采耳馆
+                </div>
+
+                <div class="rating">
+                    ⭐ 4.9
+                    <span>1235条评价</span>
+                </div>
+
+                <div class="shop-desc">
+                    采耳 · 按摩 · 茶饮 · 休闲
+                </div>
+
+                <div class="shop-meta">
+                    <span>📍 1.8km</span>
+                    <span>人均 ¥118</span>
+                </div>
+
+                <div class="shop-bottom">
+
+                    <div class="price">
+                        ¥88
+                        <small>起</small>
+                    </div>
+
+                    <button
+                        class="view-btn"
+                        onclick="viewShop('听风采耳馆')"
+                    >
+                        查看详情
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- 店铺 5 -->
+
+        <div
+            class="shop-card"
+            data-category="足浴"
+            data-name="金足印象"
+        >
+
+            <div class="shop-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=900&q=80"
+                    alt="金足印象"
+                >
+
+                <div class="tag">
+                    超值
+                </div>
+
+                <button
+                    class="favorite"
+                    onclick="favoriteShop(this)"
+                >
+                    ♡
+                </button>
+
+            </div>
+
+            <div class="shop-info">
+
+                <div class="shop-name">
+                    金足印象
+                </div>
+
+                <div class="rating">
+                    ⭐ 4.6
+                    <span>832条评价</span>
+                </div>
+
+                <div class="shop-desc">
+                    经典足浴 · 中式推拿 · 全身放松
+                </div>
+
+                <div class="shop-meta">
+                    <span>📍 2.7km</span>
+                    <span>人均 ¥138</span>
+                </div>
+
+                <div class="shop-bottom">
+
+                    <div class="price">
+                        ¥99
+                        <small>起</small>
+                    </div>
+
+                    <button
+                        class="view-btn"
+                        onclick="viewShop('金足印象')"
+                    >
+                        查看详情
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- 店铺 6 -->
+
+        <div
+            class="shop-card"
+            data-category="按摩"
+            data-name="舒心按摩馆"
+        >
+
+            <div class="shop-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80"
+                    alt="舒心按摩馆"
+                >
+
+                <div class="tag">
+                    老牌店
+                </div>
+
+                <button
+                    class="favorite"
+                    onclick="favoriteShop(this)"
+                >
+                    ♡
+                </button>
+
+            </div>
+
+            <div class="shop-info">
+
+                <div class="shop-name">
+                    舒心按摩馆
+                </div>
+
+                <div class="rating">
+                    ⭐ 4.8
+                    <span>2147条评价</span>
+                </div>
+
+                <div class="shop-desc">
+                    泰式按摩 · 肩颈按摩 · 全身按摩
+                </div>
+
+                <div class="shop-meta">
+                    <span>📍 3.5km</span>
+                    <span>人均 ¥178</span>
+                </div>
+
+                <div class="shop-bottom">
+
+                    <div class="price">
+                        ¥138
+                        <small>起</small>
+                    </div>
+
+                    <button
+                        class="view-btn"
+                        onclick="viewShop('舒心按摩馆')"
+                    >
+                        查看详情
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="no-result" id="noResult">
+        😕 没有找到相关店铺
+    </div>
+
+
+    <!-- =========================
+         服务项目
+    ========================= -->
+
+    <section class="service-area" id="services">
+
+        <div class="section-header">
+
+            <div class="section-title">
+                热门<span>服务项目</span>
+            </div>
+
+        </div>
+
+        <div class="service-grid">
+
+            <div class="service-card">
+                <div class="service-icon">🦶</div>
+                <div>
+                    <h3>经典足浴</h3>
+                    <p>足部放松 · 60分钟</p>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">💆</div>
+                <div>
+                    <h3>全身按摩</h3>
+                    <p>全身舒缓 · 90分钟</p>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🌿</div>
+                <div>
+                    <h3>精油 SPA</h3>
+                    <p>身体护理 · 90分钟</p>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">👂</div>
+                <div>
+                    <h3>特色采耳</h3>
+                    <p>放松休闲 · 60分钟</p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- =========================
+     页脚
+========================= -->
+
+<footer>
+
+    <div class="footer-inner">
+
+        <div class="footer-top">
+
+            <div>
+
+                <div class="footer-logo">
+                    足享生活
+                </div>
+
+                <div class="footer-desc">
+                    发现附近优质足浴、按摩、SPA、采耳服务。
+                    <br>
+                    让每一次放松，都值得期待。
+                </div>
+
+            </div>
+
+            <div class="footer-col">
+
+                <h4>关于我们</h4>
+
+                <p>平台介绍</p>
+                <p>联系我们</p>
+                <p>加入我们</p>
+
+            </div>
+
+            <div class="footer-col">
+
+                <h4>用户服务</h4>
+
+                <p>帮助中心</p>
+                <p>预约说明</p>
+                <p>退款规则</p>
+
+            </div>
+
+            <div class="footer-col">
+
+                <h4>商家服务</h4>
+
+                <p>商家入驻</p>
+                <p>商家后台</p>
+                <p>合作咨询</p>
+
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 足享生活 版权所有
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- =========================
+     登录弹窗
+========================= -->
+
+<div class="modal" id="loginModal">
+
+    <div class="modal-box">
+
+        <button
+            class="close"
+            onclick="closeLogin()"
+        >
+            ×
+        </button>
+
+        <div class="modal-title">
+            欢迎回来
+        </div>
+
+        <div class="modal-subtitle">
+            登录足享生活，发现附近好店
+        </div>
+
+        <div class="input-group">
+
+            <input
+                id="phone"
+                type="text"
+                placeholder="请输入手机号"
+            >
+
+        </div>
+
+        <div class="input-group">
+
+            <input
+                id="password"
+                type="password"
+                placeholder="请输入密码"
+            >
+
+        </div>
+
+        <button
+            class="submit-btn"
+            onclick="login()"
+        >
+            登录
+        </button>
+
+        <div class="modal-tip">
+            登录即代表同意《用户服务协议》和《隐私政策》
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     手机底部导航
+========================= -->
+
+<div class="mobile-nav">
+
+    <div class="mobile-nav-item active">
+        <div>🏠</div>
+        首页
+    </div>
+
+    <div class="mobile-nav-item">
+        <div>📍</div>
+        附近
+    </div>
+
+    <div class="mobile-nav-item">
+        <div>📅</div>
+        预约
+    </div>
+
+    <div
+        class="mobile-nav-item"
+        onclick="openLogin()"
+    >
+        <div>👤</div>
+        我的
+    </div>
+
+</div>
+
+
+<script>
+
+    /* =========================
+       登录
+    ========================= */
+
+    function openLogin() {
+
+        document
+            .getElementById("loginModal")
+            .classList
+            .add("show");
+
+    }
+
+    function closeLogin() {
+
+        document
+            .getElementById("loginModal")
+            .classList
+            .remove("show");
+
+    }
+
+
+    /* 点击遮罩关闭 */
+
+    document
+        .getElementById("loginModal")
+        .addEventListener("click", function(e) {
+
+            if (e.target === this) {
+                closeLogin();
+            }
+
+        });
+
+
+    /* =========================
+       登录按钮
+    ========================= */
+
+    function login() {
+
+        const phone =
+            document.getElementById("phone").value;
+
+        const password =
+            document.getElementById("password").value;
+
+        if (!phone || !password) {
+
+            alert("请输入手机号和密码");
+
+            return;
+
+        }
+
+        alert("Demo演示：登录成功！");
+
+        closeLogin();
+
+    }
+
+
+    /* =========================
+       收藏
+    ========================= */
+
+    function favoriteShop(button) {
+
+        if (button.innerHTML === "♡") {
+
+            button.innerHTML = "♥";
+            button.style.color = "#e45b3f";
+
+        } else {
+
+            button.innerHTML = "♡";
+            button.style.color = "#222";
+
+        }
+
+    }
+
+
+    /* =========================
+       查看店铺
+    ========================= */
+
+    function viewShop(name) {
+
+        alert(
+            "你选择了：" +
+            name +
+            "\n\n这里以后可以跳转到店铺详情页面。"
+        );
+
+    }
+
+
+    /* =========================
+       搜索
+    ========================= */
+
+    function searchShops() {
+
+        const keyword =
+            document
+                .getElementById("searchInput")
+                .value
+                .trim()
+                .toLowerCase();
+
+        const cards =
+            document.querySelectorAll(".shop-card");
+
+        let count = 0;
+
+        cards.forEach(card => {
+
+            const name =
+                card.dataset.name.toLowerCase();
+
+            const category =
+                card.dataset.category.toLowerCase();
+
+            const text =
+                card.innerText.toLowerCase();
+
+            if (
+                keyword === "" ||
+                name.includes(keyword) ||
+                category.includes(keyword) ||
+                text.includes(keyword)
+            ) {
+
+                card.style.display = "";
+
+                count++;
+
+            } else {
+
+                card.style.display = "none";
+
+            }
+
+        });
+
+        document
+            .getElementById("noResult")
+            .style.display =
+            count === 0 ? "block" : "none";
+
+    }
+
+
+    /* =========================
+       分类筛选
+    ========================= */
+
+    function filterCategory(category, element) {
+
+        document
+            .querySelectorAll(".category")
+            .forEach(item => {
+
+                item.classList.remove("active");
+
+            });
+
+        element.classList.add("active");
+
+        document
+            .getElementById("searchInput")
+            .value = "";
+
+        const cards =
+            document.querySelectorAll(".shop-card");
+
+        let count = 0;
+
+        cards.forEach(card => {
+
+            if (
+                category === "全部" ||
+                card.dataset.category === category
+            ) {
+
+                card.style.display = "";
+
+                count++;
+
+            } else {
+
+                card.style.display = "none";
+
+            }
+
+        });
+
+        document
+            .getElementById("noResult")
+            .style.display =
+            count === 0 ? "block" : "none";
+
+    }
+
+
+    /* =========================
+       ESC关闭弹窗
+    ========================= */
+
+    document.addEventListener(
+        "keydown",
+        function(e) {
+
+            if (e.key === "Escape") {
+
+                closeLogin();
+
+            }
+
+        }
+    );
+
+</script>
+
+</body>
+</html>
